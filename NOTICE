@@ -1,0 +1,23 @@
+# Notices & Acknowledgments
+
+This project (ashare-quant-workbench) is a **derivative work** based on [Sequoia-X](https://github.com/sngyai/Sequoia-X), originally created by **sngyai** and released under the MIT License. All downstream modifications by itboy365 are also covered by the same MIT License.
+
+## Third-party dependencies
+
+The following packages are vendored into the dependency graph and carry their own licenses — full list can be obtained via `uv tree` or `pip show`:
+
+| Package | License |
+| --- | --- |
+| Flask, uvicorn, mcp, openai, waitress | BSD / MIT / Apache-2.0 (varies per package) |
+| pandas, numpy, requests | BSD-3-Clause |
+| akshare, baostock | MIT / Apache-2.0 |
+| pydantic, pydantic-settings | MIT |
+| rich | MIT |
+| echarts5, alpinejs, tailwindcss (via CDN/local copy) | Apache-2.0 / MIT / CC-BY-4.0 |
+| phosphor-icons | CC-BY-4.0 |
+
+Third-party licenses are embedded in their respective source files / `*.egg-info` / SPDX entries inside `.venv/lib/python*/site-packages/`. This notice is an aggregate view; always refer to upstream for exact license text.
+
+## Contributed content
+
+Any contributions you make to this repository remain your copyright. By contributing, you agree that your changes are licensed under the MIT License included in this repo (see [LICENSE](./LICENSE)).

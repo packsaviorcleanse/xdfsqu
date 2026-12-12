@@ -1,0 +1,48 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+services:
+  web:
+    build: .
+    container_name: qux-web
+    restart: unless-stopped
+    command: ["python", "web_app.py"]
+    env_file:
+      - .env
+    environment:
+      WEB_PORT: ${WEB_PORT:-5188}
+    ports:
+      - "${WEB_PORT:-5188}:${WEB_PORT:-5188}"
+    volumes:
+      - ./data:/app/data
+      - ./static:/app/static
+    depends_on: []
+
+  mcp:
+    build: .
+    container_name: qux-mcp
+    restart: unless-stopped
+    command: ["python", "mcp_server.py"]
+    env_file:
+      - .env
+    environment:
+      MCP_PORT: ${MCP_PORT:-8000}
+    ports:
+      - "${MCP_PORT:-8000}:${MCP_PORT:-8000}"
+    volumes:
+      - ./data:/app/data
+
+  # 定时任务（默认不启动；需要自动选股推送时才开启）：
+  #   docker compose --profile scheduler up -d
+  scheduler:
+    build: .
+    container_name: qux-scheduler
+    profiles: ["scheduler"]
+    restart: unless-stopped
+    command: ["python", "main.py"]
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    # 如需固定每日 18:30 运行，可取消注释：
+    # environment:
+    #   SCHEDULE: "30 18 * * 1-5"
+    # command: ["sh", "-c", "echo '30 18 * * 1-5 python /app/main.py >> /app/data/main.log 2>&1' | crontab - && cron -f"]
