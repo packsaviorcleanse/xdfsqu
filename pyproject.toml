@@ -15,7 +15,7 @@ dependencies = [
     "waitress>=3.0",
     "mcp>=1.0,<2.0",
     "uvicorn>=0.30",
-    "openai>=1.40",
+    "openai>=3.74.1",
 ]
 
 [project.optional-dependencies]
